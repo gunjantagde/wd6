@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-r from-pink-400 to-purple-400 min-h-screen flex items-center justify-center p-3">
+
+    <div class="bg-teal-600 w-full max-w-2xl rounded-2xl shadow-2xl p-8">
+
+        <h1 class="text-3xl font-bold text-center text-blue-700 mb-2">
+            Student Grade Calculator
+        </h1>
+
+        <!-- Student Details -->
+        <div class="grid grid-cols-1 gap-4 mb-6">
+
+            <div>
+                <label class="block font-semibold text-gray-700 mb-1">
+                    Student Name
+                </label>
+                <input type="text" id="name"
+                    placeholder="Enter your name"
+                    class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div>
+                <label class="block font-semibold text-gray-700 mb-1">
+                    USN No.
+                </label>
+                <input type="text" id="usn"
+                    placeholder="Enter USN"
+                    class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+
+        </div>
+
+        <!-- Marks -->
+        <h2 class="text-xl font-bold text-gray-700 mb-3">
+            Enter Marks (Out of 100)
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-4">
+            <h3>MDM
+            <input type="number" id="sub1" placeholder="Subject 1"
+                class="border rounded-lg px-4 py-2"><br><br>
+            <h3>AM
+            <input type="number" id="sub2" placeholder="Subject 2"
+                class="border rounded-lg px-4 py-2"><br><br>
+            <h3>CAO
+            <input type="number" id="sub3" placeholder="Subject 3"
+                class="border rounded-lg px-4 py-2"><br><br>
+            <h3>DS  
+            <input type="number" id="sub4" placeholder="Subject 4"
+                class="border rounded-lg px-4 py-2"><br><br>
+            <h3>OOPS
+            <input type="number" id="sub5" placeholder="Subject 5"
+                class="border rounded-lg px-4 py-2"><br><br>
+            <h3>ED  
+            <input type="number" id="sub6" placeholder="Subject 6"
+                class="border rounded-lg px-4 py-2"><br><br>
+            <h3>EVS
+            <input type="number" id="sub7" placeholder="Subject 7"
+                class="border rounded-lg px-4 py-2"><br><br>
+            <h3>FP
+            <input type="number" id="sub8" placeholder="Subject 8"
+                class="border rounded-lg px-4 py-2"><br><br>
+
+        </div>
+
+        <!-- Button -->
+        <button onclick="calculateGrade()"
+            class="w-full mt-6 bg-blue-700 hover:bg-slate-400 text-white font-bold py-3 rounded-lg transition">
+            Calculate Result
+        </button>
+
+        <!-- Result -->
+        <div id="result" class="hidden mt-6 bg-gray-50 rounded-xl p-5">
+
+            <h2 class="text-2xl font-bold text-center text-green-600 mb-4">
+                Result
+            </h2>
+
+            <div class="space-y-2 text-lg">
+                <p><b>Name:</b> <span id="displayName"></span></p>
+                <p><b>USN:</b> <span id="displayUsn"></span></p>
+                <p><b>Total Marks:</b> <span id="total"></span> / 800</p>
+                <p><b>Percentage:</b> <span id="percentage"></span>%</p>
+                <p><b>Grade:</b> <span id="grade" class="font-bold"></span></p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function calculateGrade() {
+
+            let name = document.getElementById("name").value;
+            let usn = document.getElementById("usn").value;
+
+            let marks = [
+                Number(document.getElementById("sub1").value),
+                Number(document.getElementById("sub2").value),
+                Number(document.getElementById("sub3").value),
+                Number(document.getElementById("sub4").value),
+                Number(document.getElementById("sub5").value),
+                Number(document.getElementById("sub6").value),
+                Number(document.getElementById("sub7").value),
+                Number(document.getElementById("sub8").value)
+            ];
+
+            // Check marks
+            if (name === "" || usn === "" || marks.some(mark => mark < 0 || mark > 100)) {
+                alert("Please enter valid student details and marks between 0 and 100.");
+                return;
+            }
+
+            // Calculate total and percentage
+            let total = marks.reduce((sum, mark) => sum + mark, 0);
+            let percentage = (total / 800) * 100;
+
+            // Calculate grade
+            let grade;
+
+            if (percentage >= 90) {
+                grade = "A+";
+            } else if (percentage >= 80) {
+                grade = "A";
+            } else if (percentage >= 70) {
+                grade = "B";
+            } else if (percentage >= 60) {
+                grade = "C";
+            } else if (percentage >= 50) {
+                grade = "D";
+            } else if (percentage >= 40) {
+                grade = "E";
+            } else {
+                grade = "F";
+            }
+
+            // Display result
+            document.getElementById("displayName").innerText = name;
+            document.getElementById("displayUsn").innerText = usn;
+            document.getElementById("total").innerText = total;
+            document.getElementById("percentage").innerText = percentage.toFixed(2);
+            document.getElementById("grade").innerText = grade;
+
+            document.getElementById("result").classList.remove("hidden");
+        }
+    </script>
+
+</body>
+</html>
